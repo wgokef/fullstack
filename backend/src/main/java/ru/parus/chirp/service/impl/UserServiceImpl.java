@@ -53,5 +53,10 @@ public class UserServiceImpl implements UserService {
     public UserDto show(Long id) {
         return userRepository.findById(id).map(userMapper::toDto)
                 .orElseThrow(NotExistUserException::new);
+        
+    }
+    @Override
+    public UserEntity getUserEntityById(Long id) {
+        return userRepository.findById(id).orElse(null);
     }
 }

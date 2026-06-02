@@ -19,4 +19,7 @@ public interface UserService {
     Page<UserDto> index(Pageable pageable, String username);
 
     UserDto show(Long id);
+    
+    // Добавляем этот метод:
+    UserEntity getUserEntityById(Long id);
 }
